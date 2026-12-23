@@ -7,7 +7,12 @@ import { site } from "@/lib/site";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { EnquiryForm } from "@/components/booking/EnquiryForm";
 
-export const metadata: Metadata = pageMetadata({ title: "Contact", description: "Contact Aurevia Stays about stays, celebrations and corporate retreats in Dehradun, Noida and Faridabad.", path: "/contact" });
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
+  description: "Contact Aurevia Stays about stays, celebrations and corporate retreats in Dehradun, Noida and Faridabad.",
+  path: "/contact",
+  keywords: ["contact Aurevia Stays", "book Aurevia", "Aurevia enquiry"],
+});
 
 export default function ContactPage() {
   const items = [

@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
-const isProductionDeploy = process.env.VERCEL_ENV
-  ? process.env.VERCEL_ENV === "production"
-  : process.env.NEXT_PUBLIC_SITE_ENV === "production";
+const isProductionDeploy =
+  process.env.VERCEL_ENV === "production" || process.env.NEXT_PUBLIC_SITE_ENV === "production";
 
 const nextConfig: NextConfig = {
   images: {

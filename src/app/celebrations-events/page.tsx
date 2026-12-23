@@ -3,7 +3,13 @@ import { properties } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { ExperiencePage } from "@/components/layout/ExperiencePage";
 
-export const metadata: Metadata = pageMetadata({ title: "Celebrations & Events", description: "Event-friendly Aurevia properties for birthdays, anniversaries and private gatherings — always subject to each property's approved policy.", path: "/celebrations-events" });
+export const metadata: Metadata = pageMetadata({
+  title: "Celebrations & Events",
+  description: "Event-friendly Aurevia properties for birthdays, anniversaries and private gatherings — always subject to each property's approved policy.",
+  path: "/celebrations-events",
+  image: "/images/14-experience-private-celebrations.webp",
+  keywords: ["private celebration venue", "birthday stay Dehradun", "anniversary getaway", "event-friendly private home"],
+});
 
 export default function Page() {
   return (

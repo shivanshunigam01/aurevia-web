@@ -3,7 +3,13 @@ import { properties } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { ExperiencePage } from "@/components/layout/ExperiencePage";
 
-export const metadata: Metadata = pageMetadata({ title: "Weekend Getaways near Delhi NCR", description: "Plan a weekend away from Delhi NCR — private stays in Noida and Faridabad close to home, or a longer escape to Aurevia homes in Dehradun.", path: "/weekend-getaways-delhi-ncr" });
+export const metadata: Metadata = pageMetadata({
+  title: "Weekend Getaways near Delhi NCR",
+  description: "Plan a weekend away from Delhi NCR — private stays in Noida and Faridabad close to home, or a longer escape to Aurevia homes in Dehradun.",
+  path: "/weekend-getaways-delhi-ncr",
+  image: "/images/03-destination-noida.webp",
+  keywords: ["weekend getaways Delhi NCR", "Noida private stay", "Faridabad weekend home", "Dehradun weekend trip"],
+});
 
 export default function Page() {
   return (

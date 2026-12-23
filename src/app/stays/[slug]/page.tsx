@@ -22,16 +22,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getProperty((await params).slug);
   if (!p) return {};
   const d = getDestination(p.destination)!;
-  return {
-    ...pageMetadata({
-      title: `${p.name}, ${d.name}`,
-      description: `${p.bedrooms}-bedroom Aurevia stay in ${d.name} for up to ${p.guests} guests. ${eventPolicyLabel[p.eventPolicy]}. Enquire for availability.`,
-      path: `/stays/${p.slug}`,
-      image: p.images[0].src,
-    }),
+  return pageMetadata({
+    title: `${p.name}, ${d.name}`,
+    description: `${p.bedrooms}-bedroom Aurevia stay in ${d.name} for up to ${p.guests} guests. ${eventPolicyLabel[p.eventPolicy]}. Enquire for availability.`,
+    path: `/stays/${p.slug}`,
+    image: p.images[0].src,
+    keywords: [`${p.name}`, `stay in ${d.name}`, `Aurevia ${d.name}`, `${p.bedrooms} bedroom ${d.name}`],
     // Demo listings must never be indexed.
-    robots: p.isDemo ? { index: false, follow: true } : undefined,
-  };
+    noIndex: p.isDemo,
+  });
 }
 
 export default async function PropertyPage({ params }: Props) {

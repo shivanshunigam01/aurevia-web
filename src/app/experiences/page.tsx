@@ -3,7 +3,13 @@ import { experiences } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { ExperiencePage } from "@/components/layout/ExperiencePage";
 
-export const metadata: Metadata = pageMetadata({ title: "Experiences", description: "Romantic escapes, friends' getaways, family holidays, celebrations, corporate retreats and private gatherings at Aurevia private stays.", path: "/experiences" });
+export const metadata: Metadata = pageMetadata({
+  title: "Experiences",
+  description: "Romantic escapes, friends' getaways, family holidays, celebrations, corporate retreats and private gatherings at Aurevia private stays.",
+  path: "/experiences",
+  image: "/images/14-experience-private-celebrations.webp",
+  keywords: ["Aurevia experiences", "family holiday Dehradun", "friends getaway Delhi NCR", "romantic stay Uttarakhand"],
+});
 
 const copy: Record<string, string> = {
   "romantic-escapes": "Choose a smaller home, slow mornings and quiet evenings. We can help arrange thoughtful touches on request, subject to the property.",

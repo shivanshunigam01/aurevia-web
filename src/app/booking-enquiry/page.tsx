@@ -3,7 +3,12 @@ import { pageMetadata } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { EnquiryForm } from "@/components/booking/EnquiryForm";
 
-export const metadata: Metadata = pageMetadata({ title: "Booking Enquiry", description: "Send a booking enquiry to Aurevia Stays. Our team checks availability and replies to confirm your stay.", path: "/booking-enquiry" });
+export const metadata: Metadata = pageMetadata({
+  title: "Booking Enquiry",
+  description: "Send a booking enquiry to Aurevia Stays. Our team checks availability and replies to confirm your stay.",
+  path: "/booking-enquiry",
+  keywords: ["book Aurevia stay", "Aurevia booking enquiry", "reserve private stay Dehradun"],
+});
 
 type Props = { searchParams: Promise<{ property?: string; destination?: string }> };
 

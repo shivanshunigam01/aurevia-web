@@ -3,15 +3,43 @@
  * Only facts supplied by Aurevia live here. Anything unverified is left empty
  * and the UI shows a clearly labelled placeholder instead.
  */
+
+function resolveSiteUrl() {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicit) return explicit.replace(/\/$/, "");
+  // First Vercel production deploy before a custom domain is set.
+  if (process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`.replace(/\/$/, "");
+  }
+  return "https://www.aureviastays.com";
+}
+
+/** Live production only — preview / staging stay noindex. */
+export const isProductionDeploy =
+  process.env.NEXT_PUBLIC_SITE_ENV === "production" || process.env.VERCEL_ENV === "production";
+
 export const site = {
   name: "Aurevia Stays",
   shortName: "Aurevia",
   tagline: "Premium Stay. Feel at Home.",
   description:
     "Aurevia Stays offers premium B&B accommodation and private stays in Dehradun, Noida and Faridabad — for quiet escapes, family and friends' getaways, celebrations and corporate gatherings.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.aureviastays.com").replace(/\/$/, ""),
-  isProduction: process.env.NEXT_PUBLIC_SITE_ENV === "production",
+  url: resolveSiteUrl(),
+  isProduction: isProductionDeploy,
   logo: "/brand/aurevia-logo.webp",
+  /** Default social / OG image (dynamic OG route). */
+  ogImage: "/og",
+  keywords: [
+    "Aurevia Stays",
+    "luxury stays Dehradun",
+    "premium B&B Noida",
+    "private stays Faridabad",
+    "weekend getaways Delhi NCR",
+    "private villa Dehradun",
+    "corporate retreat accommodation",
+    "celebration venues Dehradun",
+    "boutique stay Uttarakhand",
+  ],
   social: {
     instagramFollowers: "3,000+",
     instagramVerified: true,

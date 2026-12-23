@@ -12,6 +12,13 @@ export const metadata: Metadata = pageMetadata({
   title: "All Stays",
   description: "Browse every Aurevia private stay and premium B&B across Dehradun, Noida and Faridabad. Filter by destination, guests and occasion.",
   path: "/properties",
+  image: "/images/05-dehradun-property-01.webp",
+  keywords: [
+    "Aurevia properties",
+    "private stays Dehradun Noida Faridabad",
+    "luxury vacation rentals Uttarakhand",
+    "premium B&B Delhi NCR",
+  ],
 });
 
 export default function PropertiesPage() {

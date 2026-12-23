@@ -3,7 +3,13 @@ import { properties } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 import { ExperiencePage } from "@/components/layout/ExperiencePage";
 
-export const metadata: Metadata = pageMetadata({ title: "Corporate Retreat Accommodation", description: "Private homes for team offsites, leadership retreats and business stays in Dehradun and Delhi NCR, coordinated by Aurevia.", path: "/corporate-retreats" });
+export const metadata: Metadata = pageMetadata({
+  title: "Corporate Retreat Accommodation",
+  description: "Private homes for team offsites, leadership retreats and business stays in Dehradun and Delhi NCR, coordinated by Aurevia.",
+  path: "/corporate-retreats",
+  image: "/images/15-experience-corporate-retreat.webp",
+  keywords: ["corporate retreat accommodation", "team offsite Dehradun", "leadership retreat Delhi NCR", "Aurevia corporate stays"],
+});
 
 export default function Page() {
   return (

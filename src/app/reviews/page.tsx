@@ -4,7 +4,12 @@ import { reviews } from "@/services";
 import { ContentPage } from "@/components/layout/ContentPage";
 import { GoogleRating, ReviewActions, ReviewPlaceholder } from "@/components/property/Reviews";
 
-export const metadata: Metadata = pageMetadata({ title: "Guest Reviews", description: "Read verified Google reviews from Aurevia Stays guests and share your own experience.", path: "/reviews" });
+export const metadata: Metadata = pageMetadata({
+  title: "Guest Reviews",
+  description: "Read verified Google reviews from Aurevia Stays guests and share your own experience.",
+  path: "/reviews",
+  keywords: ["Aurevia reviews", "Aurevia Stays Google reviews", "guest testimonials"],
+});
 
 export default async function ReviewsPage() {
   const summary = await reviews.getSummary();

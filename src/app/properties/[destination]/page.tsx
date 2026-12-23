@@ -19,7 +19,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = getDestination((await params).destination);
   if (!d) return {};
-  return pageMetadata({ title: d.seoTitle, description: d.seoDescription, path: `/properties/${d.slug}` });
+  return pageMetadata({
+    title: d.seoTitle,
+    description: d.seoDescription,
+    path: `/properties/${d.slug}`,
+    image: d.image,
+    keywords: [d.seoTitle, d.focus, `Aurevia ${d.name}`, `${d.name} ${d.region}`, "private stay", "premium B&B"],
+  });
 }
 
 export default async function DestinationPage({ params }: Props) {

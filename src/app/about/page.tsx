@@ -5,7 +5,13 @@ import { site } from "@/lib/site";
 import { PageHero } from "@/components/layout/PageHero";
 import { ImageReveal, Reveal } from "@/components/motion/Reveal";
 
-export const metadata: Metadata = pageMetadata({ title: "About Aurevia", description: "Aurevia Stays brings premium B&B hospitality and private homes together across Dehradun, Noida and Faridabad.", path: "/about" });
+export const metadata: Metadata = pageMetadata({
+  title: "About Aurevia",
+  description: "Aurevia Stays brings premium B&B hospitality and private homes together across Dehradun, Noida and Faridabad.",
+  path: "/about",
+  image: "/images/06-dehradun-property-02.webp",
+  keywords: ["about Aurevia Stays", "premium hospitality Dehradun", "boutique B&B brand India"],
+});
 
 const values = [
   { t: "Home first", d: "Spaces that feel lived-in and personal, never generic." },
