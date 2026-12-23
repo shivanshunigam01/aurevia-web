@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-obsidian: #11120f;
+  --color-obsidian-2: #1b1c18;
+  --color-gold: #c9a76a;
+  --color-gold-soft: #dcc293;
+  --color-ivory: #f7f3e9;
+  --color-ivory-2: #efe8d8;
+  --color-olive: #515a3b;
+  --color-bronze: #80552e;
+  --font-serif: var(--font-heading), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-body), "Inter", system-ui, sans-serif;
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { background: var(--color-ivory); color: var(--color-obsidian); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; color: var(--color-obsidian); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-gold); color: var(--color-obsidian); }
+
+@layer components {
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.22em] text-bronze; }
+  .display { @apply font-serif font-medium leading-[1.05] tracking-[-0.015em]; }
+  .container-lux { @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12; }
+  .gold-rule { background: linear-gradient(90deg, transparent, var(--color-gold), transparent); height: 1px; }
+  .glass { @apply bg-ivory/75 backdrop-blur-xl border border-white/60; }
+  .glass-dark { @apply bg-obsidian/55 backdrop-blur-xl border border-white/10; }
+  .demo-badge { @apply inline-flex items-center gap-1.5 rounded-full border border-bronze/30 bg-ivory/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze; }
+  .field-label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-obsidian/75; }
+  .field { @apply w-full rounded-none border-0 border-b border-obsidian/20 bg-transparent px-0 py-2 text-[15px] text-obsidian outline-none transition placeholder:text-obsidian/50 focus:border-gold; }
+  .prose-lux p { @apply mb-5 leading-relaxed text-obsidian/85; }
+  .prose-lux h2 { @apply mt-10 mb-4 font-serif text-3xl text-obsidian; }
+  .prose-lux ul { @apply mb-5 list-disc space-y-2 pl-5 text-obsidian/85; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

@@ -1,0 +1,44 @@
+/**
+ * Single source of truth for verified brand information.
+ * Only facts supplied by Aurevia live here. Anything unverified is left empty
+ * and the UI shows a clearly labelled placeholder instead.
+ */
+export const site = {
+  name: "Aurevia Stays",
+  shortName: "Aurevia",
+  tagline: "Premium Stay. Feel at Home.",
+  description:
+    "Aurevia Stays offers premium B&B accommodation and private stays in Dehradun, Noida and Faridabad — for quiet escapes, family and friends' getaways, celebrations and corporate gatherings.",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.aureviastays.com").replace(/\/$/, ""),
+  isProduction: process.env.NEXT_PUBLIC_SITE_ENV === "production",
+  logo: "/brand/aurevia-logo.webp",
+  social: {
+    instagramFollowers: "3,000+",
+    instagramVerified: true,
+    /** Supply the real profile URL via NEXT_PUBLIC_INSTAGRAM_URL. */
+    instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
+  },
+  google: {
+    reviewsUrl: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL || "",
+    writeReviewUrl: process.env.NEXT_PUBLIC_GOOGLE_WRITE_REVIEW_URL || "",
+    ga4Id: process.env.NEXT_PUBLIC_GA4_ID || "",
+    searchConsoleVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",
+  },
+  contact: {
+    // Placeholders until verified contact details are supplied.
+    phone: "",
+    email: "",
+    whatsapp: "",
+  },
+  pms: "Atlas PMS",
+} as const;
+
+export const nav = [
+  { label: "Stays", href: "/properties" },
+  { label: "Destinations", href: "/properties#destinations" },
+  { label: "Experiences", href: "/experiences" },
+  { label: "Celebrations", href: "/celebrations-events" },
+  { label: "Corporate", href: "/corporate-retreats" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+] as const;

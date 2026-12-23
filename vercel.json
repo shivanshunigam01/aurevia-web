@@ -1,0 +1,64 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/index", "destination": "/", "permanent": true },
+
+    { "source": "/stays", "destination": "/properties", "permanent": true },
+    { "source": "/all-properties", "destination": "/properties", "permanent": true },
+    { "source": "/destinations", "destination": "/properties#destinations", "permanent": false },
+
+    { "source": "/dehradun", "destination": "/properties/dehradun", "permanent": true },
+    { "source": "/noida", "destination": "/properties/noida", "permanent": true },
+    { "source": "/faridabad", "destination": "/properties/faridabad", "permanent": true },
+    { "source": "/stays/dehradun", "destination": "/properties/dehradun", "permanent": true },
+    { "source": "/stays/noida", "destination": "/properties/noida", "permanent": true },
+    { "source": "/stays/faridabad", "destination": "/properties/faridabad", "permanent": true },
+    { "source": "/property/:slug", "destination": "/stays/:slug", "permanent": true },
+    { "source": "/properties/stay/:slug", "destination": "/stays/:slug", "permanent": true },
+
+    { "source": "/celebrations", "destination": "/celebrations-events", "permanent": true },
+    { "source": "/events", "destination": "/celebrations-events", "permanent": true },
+    { "source": "/corporate", "destination": "/corporate-retreats", "permanent": true },
+    { "source": "/weekend-getaways", "destination": "/weekend-getaways-delhi-ncr", "permanent": true },
+
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact", "permanent": true },
+    { "source": "/book", "destination": "/booking-enquiry", "permanent": false },
+    { "source": "/booking", "destination": "/booking-enquiry", "permanent": false },
+    { "source": "/enquiry", "destination": "/booking-enquiry", "permanent": false },
+    { "source": "/faq", "destination": "/faqs", "permanent": true },
+    { "source": "/guest-reviews", "destination": "/reviews", "permanent": true },
+    { "source": "/testimonials", "destination": "/reviews", "permanent": true },
+
+    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/cancellation", "destination": "/cancellation-policy", "permanent": true },
+    { "source": "/refund-policy", "destination": "/cancellation-policy", "permanent": true },
+    { "source": "/terms-and-conditions", "destination": "/terms", "permanent": true },
+    { "source": "/terms-conditions", "destination": "/terms", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/brand/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}
