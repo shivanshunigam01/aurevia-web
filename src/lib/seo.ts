@@ -37,7 +37,7 @@ export function pageMetadata({
   return {
     title,
     description,
-    keywords: keywords ?? site.keywords,
+    keywords: keywords ?? [...site.keywords],
     authors: [{ name: site.name, url: site.url }],
     creator: site.name,
     publisher: site.name,
