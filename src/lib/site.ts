@@ -11,7 +11,7 @@ function resolveSiteUrl() {
   if (process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
     return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`.replace(/\/$/, "");
   }
-  return "https://www.aureviastays.com";
+  return "https://aurevia-stays.vercel.app";
 }
 
 /** Live production only — preview / staging stay noindex. */
